@@ -1,0 +1,87 @@
+-- Tablo Oluşturma Sorguları
+
+-- User tablosu
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NOT NULL
+);
+
+-- Student tablosu
+CREATE TABLE students (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE
+);
+
+-- Teacher tablosu
+CREATE TABLE teachers (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    phone VARCHAR(20)
+);
+
+-- Course tablosu
+CREATE TABLE courses (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL UNIQUE,
+    description TEXT
+);
+
+-- Position tablosu
+CREATE TABLE positions (
+    id SERIAL PRIMARY KEY,
+    position_name VARCHAR(255) NOT NULL UNIQUE
+);
+
+---
+
+-- Veri Ekleme Sorguları
+
+-- Users verileri (3 adet)
+INSERT INTO users (username, password, role) VALUES
+('admin', 'password123', 'ADMIN'),
+('john.doe', 'password456', 'USER'),
+('jane.smith', 'password789', 'USER');
+
+-- Students verileri (15 adet)
+INSERT INTO students (name, email) VALUES
+('Alice Williams', 'alice.williams@example.com'),
+('Bob Johnson', 'bob.johnson@example.com'),
+('Charlie Brown', 'charlie.brown@example.com'),
+('Diana Miller', 'diana.miller@example.com'),
+('Edward Davis', 'edward.davis@example.com'),
+('Fiona Wilson', 'fiona.wilson@example.com'),
+('George Martin', 'george.martin@example.com'),
+('Hannah Lewis', 'hannah.lewis@example.com'),
+('Isaac Hall', 'isaac.hall@example.com'),
+('Jessica King', 'jessica.king@example.com'),
+('Kevin Scott', 'kevin.scott@example.com'),
+('Laura Green', 'laura.green@example.com'),
+('Mike Adams', 'mike.adams@example.com'),
+('Nora Wright', 'nora.wright@example.com'),
+('Oliver Turner', 'oliver.turner@example.com');
+
+-- Teachers verileri (5 adet)
+INSERT INTO teachers (name, email, phone) VALUES
+('Professor Alan Stone', 'alan.stone@school.edu', '555-123-4567'),
+('Dr. Brenda Carter', 'brenda.carter@school.edu', '555-987-6543'),
+('Mr. David Evans', 'david.evans@school.edu', '555-222-3333'),
+('Ms. Emily Watson', 'emily.watson@school.edu', '555-444-5555'),
+('Mrs. Sarah Clark', 'sarah.clark@school.edu', '555-666-7777');
+
+-- Courses verileri (4 adet)
+INSERT INTO courses (title, description) VALUES
+('Introduction to Computer Science', 'A foundational course covering the basics of computer science principles.'),
+('Advanced Data Structures', 'In-depth study of complex data structures and algorithms.'),
+('Web Development with Spring', 'Hands-on course on building web applications using the Spring Framework.'),
+('Database Management Systems', 'Concepts and implementation of relational database systems.');
+
+-- Positions verileri (3 adet)
+INSERT INTO positions (position_name) VALUES
+('Principal'),
+('Vice Principal'),
+('Teacher'),
+('Department Head');
