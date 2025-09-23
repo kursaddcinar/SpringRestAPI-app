@@ -1,5 +1,7 @@
 package com.kursaddcinar.entity;
 
+import com.kursaddcinar.dto.DtoCourse;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -30,4 +32,7 @@ public class Student {
 	
 	@Column(name = "email")
 	private Email email;
+	
+	@OneToMany
+	private DtoCourse course;
 }
