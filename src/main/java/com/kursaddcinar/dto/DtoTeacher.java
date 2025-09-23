@@ -19,4 +19,6 @@ public class DtoTeacher {
 	private Email email;
 
 	private String phone;
+	
+	private DtoPosition position;
 }
