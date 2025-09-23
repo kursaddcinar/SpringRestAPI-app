@@ -16,4 +16,6 @@ public class DtoCourse {
 	private String title;
 	
 	private String description;
+	
+	private DtoTeacher teacher;
 }

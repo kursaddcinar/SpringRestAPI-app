@@ -1,7 +1,4 @@
 package com.kursaddcinar.entity;
-
-import com.kursaddcinar.dto.DtoTeacher;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -33,5 +30,5 @@ public class Course {
 	private String description;
 	
 	@OneToOne
-	private DtoTeacher teacher;
+	private Teacher teacher;
 }

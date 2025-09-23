@@ -17,4 +17,6 @@ public class DtoStudent {
 	private String name;
 
 	private Email email;
+	
+	private DtoCourse course;
 }

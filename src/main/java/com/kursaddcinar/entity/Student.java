@@ -1,12 +1,14 @@
 package com.kursaddcinar.entity;
 
-import com.kursaddcinar.dto.DtoCourse;
+
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
@@ -31,8 +33,9 @@ public class Student {
 	private String name;
 	
 	@Column(name = "email")
-	private Email email;
+	@Email
+	private String email;
 	
-	@OneToMany
-	private DtoCourse course;
+	@ManyToMany
+	private List<Course> course;
 }
