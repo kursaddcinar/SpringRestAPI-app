@@ -12,13 +12,13 @@ import lombok.Setter;
 @NoArgsConstructor
 public class DtoTeacher {
 
-	private Long id;
+//	private Long id;
 	
 	private String name;
 
-	private Email email;
-
-	private String phone;
-	
-	private DtoPosition position;
+//	private Email email;
+//
+//	private String phone;
+//	
+//	private DtoPosition position;
 }
