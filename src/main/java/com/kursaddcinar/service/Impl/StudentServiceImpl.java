@@ -7,12 +7,14 @@ import java.util.Optional;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.kursaddcinar.dto.DtoCourse;
 import com.kursaddcinar.dto.DtoStudent;
 import com.kursaddcinar.dto.DtoTeacher;
 import com.kursaddcinar.entity.Course;
 import com.kursaddcinar.entity.Student;
+import com.kursaddcinar.exception.BaseException;
+import com.kursaddcinar.exception.ErrorMessage;
+import com.kursaddcinar.exception.MessageType;
 import com.kursaddcinar.repository.StudentRepository;
 import com.kursaddcinar.service.IStudentService;
 
@@ -31,9 +33,10 @@ public class StudentServiceImpl implements IStudentService{
 		
 		
 		Optional<Student>	optional	=	studentRepository.findById(id);
-		if(optional	== null && optional.isEmpty()) {
-			//will add exception 
-			return null;
+		if(optional	== null || optional.isEmpty()) {
+//			will add exception 
+			throw new BaseException(new ErrorMessage(MessageType.NO_RECORD_EXIST,id.toString()));
+//			return null;
 		}
 		
 		BeanUtils.copyProperties(optional.get(), dtoStudent);
