@@ -1,5 +1,7 @@
 package com.kursaddcinar.dto;
 
+import java.util.List;
+
 import jakarta.validation.constraints.Email;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,7 +18,7 @@ public class DtoStudent {
 
 	private String name;
 
-	private Email email;
+	private String email;
 	
-	private DtoCourse course;
+	private List<DtoCourse> course;
 }
